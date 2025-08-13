@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+@plugin "./plugins/icons-size.mjs";
+
+/* Shared Tailwind layers */
+@layer base {}
+@layer components {}
+@layer utilities {}

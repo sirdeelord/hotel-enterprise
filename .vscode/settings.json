@@ -1,0 +1,44 @@
+
+{
+  "nxConsole.generateAiAgentRules": true,
+  "tailwindCSS.includeLanguages": {
+    "html": "html",
+    "typescript": "html",        // enable inline template strings in TS
+    "javascript": "html",
+    "typescriptreact": "html"
+  },
+  // Ensure the extension scans all app/lib sources
+  "tailwindCSS.files.exclude": [
+    "**/.git/**",
+    "**/node_modules/**",
+    "**/.hg/**",
+    "**/.svn/**"
+  ],
+  "tailwindCSS.rootFontSize": 16,
+  // Improve detection in TS inline templates and assorted bindings
+  "tailwindCSS.experimental.classRegex": [
+    ["class:\\s*?[\"'`]([^\"'`]*).*?[\"'`]", "([^\"'`]*)"],
+    ["className:\\s*?[\"'`]([^\"'`]*).*?[\"'`]", "([^\"'`]*)"],
+    // Angular attribute & property bindings
+    ["\\[ngClass\\]\\s*=\\s*[\"'`]([^\"'`]*)[\"'`]", "([^\"'`]*)"],
+    ["\\[class\\]\\s*=\\s*[\"'`]([^\"'`]*)[\"'`]", "([^\"'`]*)"],
+    ["\\[class\\\\.[^=]+\\]\\s*=\\s*[\"'`]([^\"'`]*)[\"'`]", "([^\"'`]*)"],
+    // Angular inline template blocks
+    ["template:\\s*`([\\s\\S]*?)`", "([^\"'`>]*)"],
+    // Fallback: any quoted string (last resort)
+    ["[\"'`]([^\"'`]*)[\"'`]"]
+  ],
+  // With Tailwind v4, point IntelliSense at your CSS entry that imports `tailwindcss`
+  "tailwindCSS.experimental.configFile": "libs/core/theme/tailwind/main.css",
+  "css.validate": false,
+  "scss.validate": false,
+  "tailwindCSS.validate": true,
+  "editor.quickSuggestions": {
+    "strings": "on"
+  },
+  "tailwindCSS.suggestions": true,
+  "tailwindCSS.colorDecorators": true,
+  "tailwindCSS.classAttributes": ["class", "className", "ngClass"],
+  "tailwindCSS.emmetCompletions": true,
+  "github.copilot.chat.codeGeneration.useInstructionFiles": true
+}
